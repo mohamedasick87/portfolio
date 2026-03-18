@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: portfolio
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate"
+    startCommand: "gunicorn myportfolio.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: myportfolio.settings
+      - key: PYTHON_VERSION
+        value: 3.11.0
